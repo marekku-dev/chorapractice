@@ -74,6 +74,13 @@ header h1 a {
 	hyphens: auto;
 }
 
+/* "here is what we drape:" sits flush right on the paragraph's last line
+   (it drops to its own line, still flush right, only if it doesn't fit) */
+.lead-in {
+	float: right;
+	margin-left: 16px;
+}
+
 .info-content p + p {
 	margin-top: 10px; /* half a line between the intro paragraphs */
 }
@@ -88,7 +95,7 @@ header h1 a {
 }
 
 .info-content p + .set {
-	margin-top: 40px; /* two lines between the intro and the lists */
+	margin-top: 10px; /* the intro ends with "here is what we drape:", so the list follows close */
 }
 
 /* one column: heading, half a line, then the list */
@@ -149,7 +156,7 @@ header h1 a {
 }
 
 .press-vogue {
-	height: 18px;
+	height: 24px;
 }
 
 .press-thewed {
@@ -205,7 +212,7 @@ footer a {
 
 .field > span {
 	display: block;
-	margin-bottom: 20px; /* one empty line under the label */
+	margin-bottom: 10px; /* half a line under the label */
 }
 
 .field + .field {

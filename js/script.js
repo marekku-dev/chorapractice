@@ -50,3 +50,60 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(next, INTERVAL);
   }, firstDelay);
 });
+
+// Email links in the footer: on computers (mouse / trackpad) a click copies
+// the address and briefly says "copied" — mailto would open a mail app most
+// people never set up. On phones and tablets the link stays a normal mailto.
+document.addEventListener('DOMContentLoaded', () => {
+  const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!isDesktop) return;
+
+  const copy = (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    // fallback for older browsers / non-https
+    return new Promise((resolve, reject) => {
+      const t = document.createElement('textarea');
+      t.value = text;
+      t.setAttribute('readonly', '');
+      t.style.position = 'fixed';
+      t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(t);
+      ok ? resolve() : reject();
+    });
+  };
+
+  document.querySelectorAll('footer a[href^="mailto:"]').forEach((link) => {
+    const address = link.getAttribute('href').replace(/^mailto:/, '').split('?')[0];
+    const label = link.textContent;
+    let timer;
+
+    link.title = 'click to copy';
+
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      copy(address).then(() => {
+        // keep the link's width so the other footer links don't move
+        link.style.display = 'inline-block';
+        link.style.width = link.getBoundingClientRect().width + 'px';
+        link.style.textAlign = 'center';
+        link.style.textDecoration = 'none';
+        link.textContent = 'copied to clipboard';
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          link.textContent = label;
+          link.style.width = '';
+          link.style.display = '';
+          link.style.textAlign = '';
+          link.style.textDecoration = '';
+        }, 1500);
+      }).catch(() => {
+        window.location.href = link.href; // couldn't copy: fall back to mailto
+      });
+    });
+  });
+});
