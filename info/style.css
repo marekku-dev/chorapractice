@@ -1,0 +1,289 @@
+/* info page: white panel over the main-page layout */
+
+header h1 a {
+	text-decoration: none;
+}
+
+/* the corner labels must stay clear of the 420px panel: each gets the
+   free space beside it (minus the 20px page margin and a 20px gap)
+   and wraps onto more lines when that runs out */
+@media (min-width: 769px) {
+	header h1,
+	header p {
+		max-width: calc((100vw - 420px) / 2 - 40px);
+	}
+
+	header p {
+		text-align: right;
+	}
+}
+
+/* panel — full viewport height, centred, narrow fixed strip */
+.info {
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 420px;
+	padding-bottom: 80px; /* room for the footer links + gap above them */
+	display: flex;
+	flex-direction: column;
+	color: #000;
+	/* silver foil: translucent, frosted, with a soft metallic sheen —
+	   the photo shows through a little */
+	background:
+		linear-gradient(115deg,
+			rgba(255, 255, 255, 0.55) 0%,
+			rgba(210, 212, 218, 0.35) 22%,
+			rgba(255, 255, 255, 0.60) 40%,
+			rgba(196, 199, 206, 0.30) 58%,
+			rgba(250, 250, 252, 0.55) 78%,
+			rgba(214, 216, 222, 0.40) 100%),
+		rgba(228, 229, 233, 0.62);
+	-webkit-backdrop-filter: blur(24px) brightness(1.15);
+	backdrop-filter: blur(24px) brightness(1.15);
+}
+
+/* same type as the corner labels on the main page (main.css: 18px / 20px) */
+.info * {
+	font-size: 18px;
+	line-height: 20px;
+}
+
+.info a {
+	color: #000;
+}
+
+/* padding-top 10px = .wrapper padding-top, so the first line
+   shares the baseline with the header labels */
+.info-content {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+	overscroll-behavior: contain;
+	padding: 10px 20px 20px;
+	text-transform: lowercase;
+}
+
+/* intro paragraphs: justified, with hyphenation */
+.info-content > .text > p {
+	text-align: justify;
+	-webkit-hyphens: auto;
+	hyphens: auto;
+}
+
+.info-content p + p {
+	margin-top: 10px; /* half a line between the intro paragraphs */
+}
+
+
+/* typeset lists, like an old calling card: items packed into
+   lines, each line set differently — flush left, flush right,
+   centred, indented or spread to full measure */
+.set,
+.set + p {
+	margin-top: 10px; /* half a line between the two lists */
+}
+
+.info-content p + .set {
+	margin-top: 40px; /* two lines between the intro and the lists */
+}
+
+/* one column: heading, half a line, then the list */
+.set h2 {
+	font-weight: 400;
+	margin-bottom: 10px;
+}
+
+.set .row {
+	display: flex;
+	flex-wrap: wrap; /* on narrow screens a pair breaks onto two lines */
+	column-gap: 16px;
+	white-space: nowrap;
+}
+
+.set .end     { justify-content: flex-end; }
+.set .center  { justify-content: center; }
+.set .between { justify-content: space-between; }
+.set .indent  { padding-left: 25%; }
+
+
+/* × sits just after "info" but is taken out of the flow,
+   so the footer links stay exactly where they are on the main page */
+.info-current {
+	position: relative;
+}
+
+.info-current > a:first-child {
+	display: block;
+}
+
+.close {
+	position: absolute;
+	left: 100%;
+	top: 0;
+	margin-left: 6px;
+	text-decoration: none;
+}
+
+/* press logos — pinned above the footer links, centred */
+.press {
+	flex: none;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 24px;
+	padding-top: 20px;
+}
+
+.press a {
+	display: block;
+	text-decoration: none;
+}
+
+.press img {
+	display: block;
+	width: auto;
+}
+
+.press-vogue {
+	height: 18px;
+}
+
+.press-thewed {
+	height: 15px;
+}
+
+/* footer stays exactly as on the main page, just black and above the panel */
+footer {
+	position: relative;
+	z-index: 2;
+}
+
+footer a {
+	color: #000;
+}
+
+/* enquiry form — one column: email, then the message, then send */
+.enquiry {
+	position: relative;
+	margin-top: 40px;
+	text-transform: none;
+}
+
+.enquiry textarea,
+.enquiry input,
+.enquiry button {
+	font: inherit;
+	color: #000;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	padding: 0;
+	margin: 0;
+	outline: none;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.enquiry textarea,
+.enquiry input {
+	display: block;
+	width: 100%;
+	border-bottom: 1px solid #000;
+}
+
+.enquiry input {
+	height: 21px;
+}
+
+.field {
+	display: block;
+}
+
+.field > span {
+	display: block;
+	margin-bottom: 20px; /* one empty line under the label */
+}
+
+.field + .field {
+	margin-top: 20px;
+}
+
+.enquiry textarea {
+	height: 21px; /* one line + the rule, same as the email field */
+	overflow: hidden;
+	resize: none;
+}
+
+.enquiry ::placeholder {
+	color: rgba(0, 0, 0, 0.25);
+	opacity: 1;
+}
+
+.enquiry-send {
+	display: flex;
+	justify-content: center;
+	margin-top: 20px;
+}
+
+.enquiry button {
+	cursor: pointer;
+	text-decoration: underline;
+}
+
+.enquiry button:hover {
+	text-decoration: none;
+}
+
+/* keyboard / focus: the rule under the field gets heavier
+   (an inset shadow, so nothing shifts) */
+.enquiry input:focus,
+.enquiry textarea:focus {
+	box-shadow: inset 0 -1px 0 #000;
+}
+
+.enquiry button:focus-visible {
+	text-decoration: none;
+	outline: 1px solid #000;
+	outline-offset: 2px;
+}
+
+.enquiry .hp {
+	position: absolute;
+	left: -9999px;
+}
+
+.enquiry-status:empty {
+	display: none;
+}
+
+.enquiry-status {
+	margin-top: 10px;
+	text-align: center;
+}
+
+/* after a successful send only the thank-you line stays */
+.enquiry.is-sent .field,
+.enquiry.is-sent .enquiry-send {
+	display: none;
+}
+
+.enquiry.is-sent .enquiry-status {
+	margin-top: 0;
+}
+
+@media (max-width: 768px) {
+
+	.info {
+		width: 100vw;
+		min-width: 0;
+	}
+
+	.info-content {
+		padding: 10px 10px 20px;
+	}
+
+}

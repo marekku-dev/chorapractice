@@ -1,0 +1,132 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="../main.css">
+	<link rel="stylesheet" href="../media.css">
+	<link rel="stylesheet" href="style.css">
+	<title>info – chora practice</title>
+	<meta name="description" content="chora practice is a decor studio specialising in custom fabric draping and textile installations for weddings and events. Based in Portugal, working worldwide.">
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="chora practice" />
+	<meta property="og:title" content="info – chora practice" />
+	<meta property="og:url" content="https://chorapractice.com/info/" />
+	<meta property="og:image" content="https://chorapractice.com/opengraph.jpg" />
+	<link rel="icon" type="image/png" href="../favicon.png">
+
+	<script src="../js/script.js"></script>
+
+	<script defer src="https://cloud.umami.is/script.js" data-website-id="00af837f-f416-4639-b0e5-0aaff1c61b52"></script>
+</head>
+
+<body>
+
+<div class="wrapper">
+	<header>
+		<h1><a href="../">chora practice</a></h1>
+		<p>contemporary drapery & custom installations</p>
+	</header>
+
+	<footer>
+		<a href="https://instagram.com/chora.practice" target="_blank">instagram</a>
+		<a href="mailto:hey@chorapractice.com">hey@chorapractice.com</a>
+		<span class="info-current"><a href="./">info</a><a class="close" href="../" aria-label="close">×</a></span>
+	</footer>
+
+	<div class="gallery-wrapper">
+		<div id="gallery">
+			<picture class="active">
+				<source media="(max-width: 768px)" srcset="../images/m1.webp">
+				<img src="../images/1.webp" alt="chora practice — Menorca">
+			</picture>
+			<picture>
+				<source media="(max-width: 768px)" srcset="../images/m2.webp">
+				<img src="../images/2.webp" alt="chora practice — Mallorca">
+			</picture>
+			<picture>
+				<source media="(max-width: 768px)" srcset="../images/m3.webp">
+				<img src="../images/3.webp" alt="chora practice — Lisbon">
+			</picture>
+		</div>
+	</div>
+</div>
+
+<main class="info">
+	<div class="info-content">
+		<section class="text">
+			<p>chora practice is a decor studio specialising in custom fabric draping and textile installations for weddings and events. Based in Portugal, working worldwide.</p>
+
+			<p>We are exhibiting artists with a background in contemporary art and production design for events, film and advertising — so every project starts from colour, composition, texture and form, not from a formula.</p>
+
+			<div class="set">
+				<h2>what we drape</h2>
+				<div class="list">
+					<div class="row between"><span>ceremony pieces</span><span>cocktail tables</span><span>dj booths</span></div>
+					<div class="row end"><span>arches &amp; backdrops</span><span>draped walls</span><span>ceilings</span></div>
+					<div class="row start"><span>hand-painted textiles</span><span>sculptural objects</span></div>
+					<div class="row center"><span>custom embroidery</span><span>dining tables</span></div>
+				</div>
+			</div>
+
+			<form class="enquiry" id="enquiry" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+				<input type="hidden" name="form-name" value="enquiry">
+				<p class="hp"><label>leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+				<label class="field field-email">
+					<span>email</span>
+					<input type="email" name="email" required placeholder="name@example.com" autocomplete="email">
+				</label>
+				<label class="field">
+					<span>your event</span>
+					<textarea name="message" rows="1" required placeholder="date, venue, guests, ideas"></textarea>
+				</label>
+				<div class="enquiry-send"><button type="submit">send</button></div>
+				<p class="enquiry-status" aria-live="polite"></p>
+			</form>
+		</section>
+	</div>
+
+	<div class="press">
+		<a href="https://vogue.sg/petra-sekhar-wilfred-belsey-wedding/" target="_blank" rel="noopener"><img src="../images/press/vogue.svg" alt="Vogue" class="press-vogue"></a>
+		<img src="../images/press/thewed.svg" alt="The Wed" class="press-thewed">
+	</div>
+</main>
+
+<script>
+	// Netlify Forms, sent with fetch so the page stays put
+	(function () {
+		var form = document.getElementById('enquiry');
+		var status = form.querySelector('.enquiry-status');
+		var button = form.querySelector('button');
+		var message = form.querySelector('textarea');
+
+		// one line to start with (so both rules line up), grows as you type
+		message.addEventListener('input', function () {
+			message.style.height = 'auto';
+			message.style.height = (message.scrollHeight + 1) + 'px';
+		});
+
+		form.addEventListener('submit', function (e) {
+			e.preventDefault();
+			button.disabled = true;
+			button.textContent = 'sending…';
+
+			fetch('/', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+				body: new URLSearchParams(new FormData(form)).toString()
+			}).then(function (res) {
+				if (!res.ok) throw new Error(res.status);
+				form.classList.add('is-sent');
+				status.textContent = 'thank you — we’ll get back to you soon.';
+			}).catch(function () {
+				button.disabled = false;
+				button.textContent = 'send';
+				status.innerHTML = 'something went wrong — please write to <a href="mailto:hey@chorapractice.com">hey@chorapractice.com</a>';
+			});
+		});
+	})();
+</script>
+
+</body>
+</html>
