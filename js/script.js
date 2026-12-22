@@ -3,6 +3,20 @@ document.addEventListener('DOMContentLoaded', () => {
   if (slides.length < 2) return;
 
   const INTERVAL = 5000; // ms between slides
+
+  // only the first photo is in the HTML with a real src; the others carry
+  // data-src / data-srcset and are fetched here, so the first one loads alone
+  const load = (picture) => {
+    picture.querySelectorAll('[data-srcset]').forEach((el) => {
+      el.srcset = el.dataset.srcset;
+      el.removeAttribute('data-srcset');
+    });
+    picture.querySelectorAll('img[data-src]').forEach((img) => {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    });
+  };
+  const loadAll = () => slides.forEach(load);
   const KEY = 'chora-slide'; // remembers the slide between main page and info
 
   // read where the slideshow was on the previous page, if anywhere
@@ -26,6 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // show the same photo straight away, without the cross-fade
     slides.forEach(s => { s.style.transition = 'none'; s.classList.remove('active'); });
     current = saved.i;
+    load(slides[current]);
     slides[current].classList.add('active');
     void slides[current].offsetWidth; // apply before turning transitions back on
     requestAnimationFrame(() => slides.forEach(s => { s.style.transition = ''; }));
@@ -38,9 +53,14 @@ document.addEventListener('DOMContentLoaded', () => {
     save();
   }
 
+  // the rest of the photos once the page itself has finished loading
+  if (document.readyState === 'complete') loadAll();
+  else window.addEventListener('load', loadAll);
+
   const next = () => {
     slides[current].classList.remove('active');
     current = (current + 1) % slides.length;
+    load(slides[current]); // in case it wasn't fetched yet
     slides[current].classList.add('active');
     save();
   };

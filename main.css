@@ -2,6 +2,7 @@
   font-family: "PP Nikkei Line";
   src:
     local("PP Nikkei Line"),
+    url("../fonts/PPNikkeiLine-Regular.woff2") format("woff2"),
     url("../fonts/PPNikkeiLine-Regular.otf") format("opentype");
   font-weight: normal;
   font-style: normal;
