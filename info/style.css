@@ -69,6 +69,7 @@ header h1 a {
 
 /* intro paragraphs: justified, with hyphenation */
 .info-content > .text > p {
+	display: flow-root; /* keeps the floated lead-in inside the paragraph */
 	text-align: justify;
 	-webkit-hyphens: auto;
 	hyphens: auto;
